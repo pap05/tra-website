@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Second Term Marksheet - Grade 10 - 2025/26</title>
+   </div> <img src="UBS BADGE.png" alt="School Badge" style="width: 500px; height: auto; display: block; margin: 20px auto;"><img src="sss.jpeg" alt="School Badge" style="width: 500px; height: auto; display: block; margin: 20px auto;">
+        <div id="about" class="section" style="display:none;">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .subject-card {
+      transition: all 0.3s ease;
+    }
+    
+    .subject-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    
+    .grade-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    
+    .loading-spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 16px 24px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 500;
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      max-width: 90%;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .student-row {
+      transition: all 0.2s ease;
+    }
+
+    .student-row:hover {
+      transform: translateX(4px);
+    }
+
+    .completed-student {
+      opacity: 0.6;
+    }
+
+    .class-card {
+      transition: all 0.3s ease;
+    }
+
+    .class-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+
+    .absent-banner {
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+      padding: 16px;
+      border-radius: 8px;
+      color: white;
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: rgba(239, 68, 68, 0.1);
+      border-radius: 8px;
+      border: 2px solid #ef4444;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .checkbox-container:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .checkbox-container input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto"></div>
+  <script>
+    const STUDENTS = {
+      '10 Humanities': [
+        'CAMARA ABDOULIE S.', 'CEESAY LAMIN', 'CEESAY MA ASTOU', 'DIBBA KADDY',
+        'JANNEH OUSMAN', 'JARJU AMIE', 'JENG MAGET', 'JOOF EBOU',
+        'KANTEH AMIE', 'KEBBEH MBYE', 'MENDY JACKSON', 'MENDY OUMPLI',
+        'MENDY SILBINOU', 'MOMA JIM', 'NJIE BIRAN', 'NJIE MALANG',
+        'TAMBEDOU AWA', 'TOURAY SOHNA'
+      ],
+      '10 Technical': [
+        'BAH CHERNO Y', 'DRAMMEH ALAGIE', 'JALLOW ALASAN', 'JALLOW AMADOU',
+        'JALLOW MOMODOU', 'JALLOW SAMBA', 'JATTA ALASAN', 'MARENA EBRIMA',
+        'ONIVOGUI LAMBERT', 'SAIDY MODOU LAMIN', 'SOWE KEBBA'
+      ],
+      '10 Home Science': [
+        'BAH FATOUMATA', 'CEESAY MARIAMA', 'CHAM JARRA', 'DIBBA SAINABOU',
+        'JOBE ISATOU', 'KANTEH ADAMA', 'KANYI FATOUMATA', 'MARONG AWA',
+        'MARONG AWA A.', 'SAINE ISATOU', 'SAMBA ADAMA', 'SAMBA AWA',
+        'SARR JAINABA', 'SECKA ADAMA', 'SIDIBEH FANTA', 'YANKATY KADDIJATOU'
+      ],
+      '10 Business': [
+        'BARRY MUHAMMED', 'KAMASO FATOU'
+      ]
+    };
+
+    const SUBJECTS_BY_CLASS = {
+      '10 Humanities': [
+        'ENG', 'MATHS', 'CIVIC', 'GOV', 'HISTORY', 'LITERATURE', 
+        'ISLAMIC', 'C.R.E', 'FRENCH', 'AGRIC', 'P.H.E', 'ICT', 'ART'
+      ],
+      '10 Technical': [
+        'ENG', 'MATHS', 'CIVIC', 'T/D', 'WOOD WORK', 'METAL WORK',
+        'IRK', 'CRE', 'P.H.E', 'ICT', 'FRENCH', 'AGRIC', 'ART'
+      ],
+      '10 Home Science': [
+        'ENG', 'MATHS', 'CIVIC', 'CLOTHING & TEXTILE', 'HOME MANAGEMENT',
+        'FOOD & NUTRITION', 'CHEMISTRY', 'IRK', 'CRE', 'P.H.E', 'ICT',
+        'FRENCH', 'AGRIC', 'ART'
+      ],
+      '10 Business': [
+        'ENG', 'MATHS', 'CIVIC', 'BM', 'F/ACCOUNTING', 'COMMERCE',
+        'ECONOMICS', 'IRK', 'CRE', 'P.H.E', 'ICT', 'FRENCH', 'AGRIC', 'ART'
+      ]
+    };
+
+    const defaultConfig = {
+      school_name: 'ANGLICAN MISSION AGRICULTURAL SENIOR SECONDARY SCHOOL',
+      instruction_text: 'Please select a class to start entering test scores.',
+      primary_color: '#667eea',
+      secondary_color: '#764ba2',
+      accent_color: '#f093fb',
+      background_color: '#f8f9fa',
+      text_color: '#2d3748',
+      font_family: 'Arial',
+      font_size: 16
+    };
+
+    let allRecords = [];
+    let selectedClass = null;
+    let selectedSubject = null;
+    let isLoading = false;
+
+    function calculateGrade(average) {
+      if (average >= 85) return { grade: 'A1', label: 'Excellent', color: '#10b981' };
+      if (average >= 75) return { grade: 'B2', label: 'Very Good', color: '#3b82f6' };
+      if (average >= 65) return { grade: 'B3', label: 'Good', color: '#6366f1' };
+      if (average >= 60) return { grade: 'C4', label: 'Credit', color: '#8b5cf6' };
+      if (average >= 55) return { grade: 'C5', label: 'Credit', color: '#a855f7' };
+      if (average >= 50) return { grade: 'C6', label: 'Credit', color: '#d946ef' };
+      if (average >= 45) return { grade: 'D7', label: 'Pass', color: '#f59e0b' };
+      if (average >= 40) return { grade: 'E8', label: 'Pass', color: '#f97316' };
+      return { grade: 'F9', label: 'Fail', color: '#ef4444' };
+    }
+
+    function getNextStudentToEnter() {
+      if (!selectedClass || !selectedSubject) return null;
+      
+      const students = STUDENTS[selectedClass];
+      
+      for (let i = 0; i < students.length; i++) {
+        const studentName = students[i];
+        const studentId = `${selectedClass}-${i}`;
+        
+        const existingRecord = allRecords.find(
+          r => r.student_id === studentId && 
+               r.class_name === selectedClass && 
+               r.subject === selectedSubject
+        );
+        
+        if (!existingRecord) {
+          return { index: i, name: studentName, id: studentId };
+        }
+      }
+      
+      return null;
+    }
+
+    function getStudentRecords() {
+      if (!selectedClass || !selectedSubject) return [];
+      
+      return allRecords.filter(
+        r => r.class_name === selectedClass && r.subject === selectedSubject
+      );
+    }
+
+    function getSubjectProgress(className, subject) {
+      const students = STUDENTS[className];
+      const completed = allRecords.filter(
+        r => r.class_name === className && r.subject === subject
+      ).length;
+      
+      return { completed, total: students.length };
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.style.background = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    async function saveRecord(formData) {
+      if (isLoading) return;
+      
+      const nextStudent = getNextStudentToEnter();
+      if (!nextStudent) return;
+      
+      const isAbsent = formData.get('is_absent') === 'on';
+      const isNA = formData.get('is_na') === 'on';
+      
+      let record = {
+        student_id: nextStudent.id,
+        class_name: selectedClass,
+        student_name: nextStudent.name,
+        subject: selectedSubject,
+        is_absent: isAbsent,
+        is_na: isNA,
+        timestamp: new Date().toISOString()
+      };
+      
+      if (isAbsent) {
+        record.test1 = 0;
+        record.test2 = 0;
+        record.average = 0;
+        record.grade = 'ABSENT';
+      } else if (isNA) {
+        record.test1 = 0;
+        record.test2 = 0;
+        record.average = 0;
+        record.grade = 'N/A';
+        record.grade_label = 'Not Applicable';
+      } else {
+        const test1 = parseFloat(formData.get('test1'));
+        const test2 = parseFloat(formData.get('test2'));
+        
+        if (isNaN(test1) || isNaN(test2) || test1 < 0 || test1 > 100 || test2 < 0 || test2 > 100) {
+          showToast('Test scores must be between 0 and 100', 'error');
+          return;
+        }
+        
+        const average = (test1 + test2) / 2;
+        const { grade, label } = calculateGrade(average);
+        
+        record.test1 = test1;
+        record.test2 = test2;
+        record.average = parseFloat(average.toFixed(2));
+        record.grade = grade;
+        record.grade_label = label;
+      }
+      
+      isLoading = true;
+      render();
+      
+      const result = await window.dataSdk.create(record);
+      
+      isLoading = false;
+      
+      if (result.isOk) {
+        if (isAbsent) {
+          showToast('✅ Student marked as absent!', 'success');
+        } else if (isNA) {
+          showToast('✅ Student marked as N/A!', 'success');
+        } else {
+          showToast('✅ Record saved successfully!', 'success');
+        }
+      } else {
+        showToast('❌ Failed to save record. Please try again.', 'error');
+      }
+    }
+
+    function render() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const baseFont = config.font_size || defaultConfig.font_size;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      
+      const app = document.getElementById('app');
+      
+      // Class selection screen
+      if (!selectedClass) {
+        app.innerHTML = `
+          <div class="gradient-bg min-h-full w-full p-4 sm:p-6">
+            <div class="max-w-4xl mx-auto">
+              <div class="bg-white rounded-lg shadow-xl p-6 sm:p-8 mb-6">
+                <h1 class="text-center font-bold mb-2" style="font-size: ${baseFont * 1.4}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                  ANGLICAN MISSION AGRICULTURAL<br/>SENIOR SECONDARY SCHOOL
+                </h1>
+                <h2 class="text-center font-semibold mb-6" style="font-size: ${baseFont * 1.2}px; color: ${config.secondary_color || defaultConfig.secondary_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                  Second Term Marksheet - Grade 10 - 2025/26
+                </h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  ${Object.keys(STUDENTS).map(className => `
+                    <button onclick="selectClass('${className}')" class="class-card p-6 rounded-lg text-white font-bold shadow-lg" style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.secondary_color || defaultConfig.secondary_color} 100%); font-size: ${baseFont * 1.1}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                      ${className}
+                      <div class="mt-2" style="font-size: ${baseFont * 0.85}px;">${STUDENTS[className].length} Students</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              
+              <div class="text-center text-white p-4 rounded-lg" style="background: rgba(255,255,255,0.2); font-size: ${baseFont}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                ${config.instruction_text || defaultConfig.instruction_text}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      
+      // Subject selection screen
+      if (!selectedSubject) {
+        const subjects = SUBJECTS_BY_CLASS[selectedClass] || [];
+        app.innerHTML = `
+          <div class="gradient-bg min-h-full w-full p-4 sm:p-6">
+            <div class="max-w-4xl mx-auto">
+              <div class="bg-white rounded-lg shadow-xl p-4 sm:p-6 mb-4">
+                <div class="flex justify-between items-center mb-4">
+                  <button onclick="selectedClass = null; render();" class="px-4 py-2 rounded-lg text-white font-semibold" style="background: ${config.secondary_color || defaultConfig.secondary_color}; font-size: ${baseFont * 0.9}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                    ← Back
+                  </button>
+                  <h3 class="font-bold" style="font-size: ${baseFont * 1.2}px; color: ${config.primary_color || defaultConfig.primary_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                    ${selectedClass}
+                  </h3>
+                </div>
+                
+                <h2 class="text-center font-bold mb-6" style="font-size: ${baseFont * 1.3}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                  Select Subject
+                </h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  ${subjects.map((subject, idx) => {
+                    const progress = getSubjectProgress(selectedClass, subject);
+                    const progressPercent = (progress.completed / progress.total) * 100;
+                    const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#06b6d4', '#f43f5e', '#84cc16', '#f97316'];
+                    const color = colors[idx % colors.length];
+                    
+                    return `
+                      <button onclick="selectSubject('${subject}')" class="subject-card p-4 rounded-lg text-white font-semibold shadow-lg text-left" style="background: linear-gradient(135deg, ${color} 0%, ${config.secondary_color || defaultConfig.secondary_color} 100%); font-size: ${baseFont * 0.95}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                        <div class="mb-2">${subject}</div>
+                        <div class="flex items-center gap-2" style="font-size: ${baseFont * 0.75}px;">
+                          <div class="flex-1 bg-white bg-opacity-30 rounded-full h-2">
+                            <div class="bg-white h-2 rounded-full" style="width: ${progressPercent}%"></div>
+                          </div>
+                          <span>${progress.completed}/${progress.total}</span>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      
+      // Data entry screen
+      const nextStudent = getNextStudentToEnter();
+      
+      if (!nextStudent) {
+        const progress = getSubjectProgress(selectedClass, selectedSubject);
+        
+        app.innerHTML = `
+          <div class="gradient-bg min-h-full w-full p-4 sm:p-6">
+            <div class="max-w-4xl mx-auto">
+              <div class="bg-white rounded-lg shadow-xl p-6 sm:p-8 text-center">
+                <div class="text-6xl mb-4">🎉</div>
+                <h2 class="font-bold mb-4" style="font-size: ${baseFont * 1.5}px; color: ${config.primary_color || defaultConfig.primary_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                  Subject Completed!
+                </h2>
+                <p class="mb-2" style="font-size: ${baseFont * 1.1}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                  ${selectedSubject}
+                </p>
+                <p class="mb-6" style="font-size: ${baseFont}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                  All ${progress.total} students in ${selectedClass} have been recorded.
+                </p>
+                <div class="flex gap-3 justify-center flex-wrap">
+                  <button onclick="selectedSubject = null; render();" class="px-6 py-3 rounded-lg text-white font-bold" style="background: ${config.primary_color || defaultConfig.primary_color}; font-size: ${baseFont}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                    Select Another Subject
+                  </button>
+                  <button onclick="selectedClass = null; selectedSubject = null; render();" class="px-6 py-3 rounded-lg text-white font-bold" style="background: ${config.secondary_color || defaultConfig.secondary_color}; font-size: ${baseFont}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                    Back to Classes
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      
+      const studentRecords = getStudentRecords();
+      const totalStudents = STUDENTS[selectedClass].length;
+      const progressPercent = (studentRecords.length / totalStudents) * 100;
+      
+      app.innerHTML = `
+        <div class="gradient-bg min-h-full w-full p-4 sm:p-6">
+          <div class="max-w-6xl mx-auto">
+            <div class="bg-white rounded-lg shadow-xl p-4 sm:p-6 mb-4">
+              <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                <button onclick="selectedSubject = null; render();" class="px-4 py-2 rounded-lg text-white font-semibold" style="background: ${config.secondary_color || defaultConfig.secondary_color}; font-size: ${baseFont * 0.9}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                  ← Back
+                </button>
+                <div class="text-center">
+                  <h3 class="font-bold" style="font-size: ${baseFont * 1.2}px; color: ${config.primary_color || defaultConfig.primary_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                    ${selectedClass}
+                  </h3>
+                  <p style="font-size: ${baseFont * 0.9}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                    ${selectedSubject}
+                  </p>
+                </div>
+                <div style="width: 100px;"></div>
+              </div>
+              
+              <div class="mb-4">
+                <div class="flex justify-between mb-2" style="font-size: ${baseFont * 0.85}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                  <span>Progress</span>
+                  <span>${studentRecords.length} / ${totalStudents} students</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="progress-bar h-2 rounded-full" style="width: ${progressPercent}%"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-1 gap-4">
+              <!-- Data Entry Form ONLY -->
+              <div class="bg-white rounded-lg shadow-xl p-4 sm:p-6">
+                <div class="mb-4 p-4 rounded-lg" style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.secondary_color || defaultConfig.secondary_color} 100%);">
+                  <h2 class="text-white font-bold mb-1" style="font-size: ${baseFont * 1.3}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                    ${nextStudent.name}
+                  </h2>
+                  <p class="text-white" style="font-size: ${baseFont * 0.9}px; font-family: ${fontFamily}, Arial, sans-serif;">
+                    Student ${nextStudent.index + 1} of ${totalStudents}
+                  </p>
+                </div>
+                
+                <form id="scoreForm" class="space-y-4">
+                  <div class="checkbox-container" onclick="toggleAbsent()">
+                    <input type="checkbox" id="is_absent" name="is_absent" onchange="handleAbsentChange()" />
+                    <label for="is_absent" class="font-bold" style="font-size: ${baseFont}px; color: #ef4444; cursor: pointer; font-family: ${fontFamily}, Arial, sans-serif;">
+                      Mark as Absent
+                    </label>
+                  </div>
+
+                  <div class="checkbox-container" onclick="toggleNA()" style="border-color: #8b5cf6; background: rgba(139, 92, 246, 0.1);">
+                    <input type="checkbox" id="is_na" name="is_na" onchange="handleNAChange()" />
+                    <label for="is_na" class="font-bold" style="font-size: ${baseFont}px; color: #8b5cf6; cursor: pointer; font-family: ${fontFamily}, Arial, sans-serif;">
+                      Not Applicable (N/A)
+                    </label>
+                  </div>
+                  
+                  <div id="scoreInputs">
+                    <div class="grid grid-cols-2 gap-4">
+                      <div>
+                        <label for="test1" class="block mb-2 font-semibold" style="font-size: ${baseFont}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                          Test (0-100) *
+                        </label>
+                        <input type="number" id="test1" name="test1" min="0" max="100" step="0.01" class="w-full p-3 border-2 rounded-lg score-input" style="border-color: ${config.primary_color || defaultConfig.primary_color}; font-size: ${baseFont}px; font-family: ${fontFamily}, Arial, sans-serif;" />
+                      </div>
+                      
+                      <div>
+                        <label for="test2" class="block mb-2 font-semibold" style="font-size: ${baseFont}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">
+                          Exams (0-100) *
+                        </label>
+                        <input type="number" id="test2" name="test2" min="0" max="100" step="0.01" class="w-full p-3 border-2 rounded-lg score-input" style="border-color: ${config.primary_color || defaultConfig.primary_color}; font-size: ${baseFont}px; font-family: ${fontFamily}, Arial, sans-serif;" />
+                      </div>
+                    </div>
+                    
+                    <div id="averageDisplay" class="p-4 rounded-lg hidden" style="background: ${config.background_color || defaultConfig.background_color};">
+                      <div class="grid grid-cols-2 gap-4">
+                        <div>
+                          <span class="block font-semibold mb-1" style="font-size: ${baseFont * 0.85}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;">Average:</span>
+                          <span id="averageValue" class="font-bold block" style="font-size: ${baseFont * 1.3}px; font-family: ${fontFamily}, Arial, sans-serif;"></span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                          <span id="gradeLabel" style="font-size: ${baseFont * 0.85}px; color: ${config.text_color || defaultConfig.text_color}; font-family: ${fontFamily}, Arial, sans-serif;"></span>
+                          <span id="gradeValue" class="grade-badge"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div id="absentMessage" class="absent-banner hidden">
+                    <div class="flex items-center gap-3">
+                      <span style="font-size: 24px;">🚫</span>
+                      <div>
+                        <div class="font-bold" style="font-size: ${baseFont * 1.1}px; font-family: ${fontFamily}, Arial, sans-serif;">Student Marked as Absent</div>
+                        <div style="font-size: ${baseFont * 0.85}px; font-family: ${fontFamily}, Arial, sans-serif;">No test scores required. Click Save to proceed.</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="naMessage" class="absent-banner hidden" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);">
+                    <div class="flex items-center gap-3">
+                      <span style="font-size: 24px;">❌</span>
+                      <div>
+                        <div class="font-bold" style="font-size: ${baseFont * 1.1}px; font-family: ${fontFamily}, Arial, sans-serif;">Not Applicable (N/A)</div>
+                        <div style="font-size: ${baseFont * 0.85}px; font-family: ${fontFamily}, Arial, sans-serif;">Student is not taking this subject. Click Save to proceed.</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <button type="submit" class="w-full py-4 rounded-lg text-white font-bold shadow-lg flex items-center justify-center" style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%); font-size: ${baseFont * 1.1}px; font-family: ${fontFamily}, Arial, sans-serif;" ${isLoading ? 'disabled' : ''}>
+                    ${isLoading ? '<div class="loading-spinner"></div>' : '💾 Save Record'}
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      const form = document.getElementById('scoreForm');
+      const test1Input = document.getElementById('test1');
+      const test2Input = document.getElementById('test2');
+      const absentCheckbox = document.getElementById('is_absent');
+      const naCheckbox = document.getElementById('is_na');
+      const scoreInputs = document.getElementById('scoreInputs');
+      const absentMessage = document.getElementById('absentMessage');
+      const naMessage = document.getElementById('naMessage');
+      const averageDisplay = document.getElementById('averageDisplay');
+      const averageValue = document.getElementById('averageValue');
+      const gradeValue = document.getElementById('gradeValue');
+      const gradeLabel = document.getElementById('gradeLabel');
+      
+      window.handleAbsentChange = function() {
+        const isAbsent = absentCheckbox.checked;
+        
+        if (isAbsent) {
+          naCheckbox.checked = false;
+          scoreInputs.style.display = 'none';
+          absentMessage.classList.remove('hidden');
+          naMessage.classList.add('hidden');
+          test1Input.removeAttribute('required');
+          test2Input.removeAttribute('required');
+          test1Input.value = '';
+          test2Input.value = '';
+        } else {
+          scoreInputs.style.display = 'block';
+          absentMessage.classList.add('hidden');
+          test1Input.setAttribute('required', 'required');
+          test2Input.setAttribute('required', 'required');
+        }
+      };
+
+      window.handleNAChange = function() {
+        const isNA = naCheckbox.checked;
+        
+        if (isNA) {
+          absentCheckbox.checked = false;
+          scoreInputs.style.display = 'none';
+          absentMessage.classList.add('hidden');
+          naMessage.classList.remove('hidden');
+          test1Input.removeAttribute('required');
+          test2Input.removeAttribute('required');
+          test1Input.value = '';
+          test2Input.value = '';
+        } else {
+          scoreInputs.style.display = 'block';
+          naMessage.classList.add('hidden');
+          test1Input.setAttribute('required', 'required');
+          test2Input.setAttribute('required', 'required');
+        }
+      };
+
+      window.toggleAbsent = function() {
+        absentCheckbox.checked = !absentCheckbox.checked;
+        window.handleAbsentChange();
+      };
+
+      window.toggleNA = function() {
+        naCheckbox.checked = !naCheckbox.checked;
+        window.handleNAChange();
+      };
+      
+      function updateAverage() {
+        const test1 = parseFloat(test1Input.value);
+        const test2 = parseFloat(test2Input.value);
+        
+        if (!isNaN(test1) && !isNaN(test2)) {
+          const average = (test1 + test2) / 2;
+          const { grade, label, color } = calculateGrade(average);
+          
+          averageValue.textContent = average.toFixed(2);
+          averageValue.style.color = color;
+          gradeValue.textContent = grade;
+          gradeValue.style.background = color;
+          gradeValue.style.color = 'white';
+          gradeLabel.textContent = label;
+          gradeLabel.style.color = color;
+          averageDisplay.classList.remove('hidden');
+        } else {
+          averageDisplay.classList.add('hidden');
+        }
+      }
+      
+      test1Input.addEventListener('input', updateAverage);
+      test2Input.addEventListener('input', updateAverage);
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        await saveRecord(formData);
+      });
+      
+      // Set focus to first input
+      if (!absentCheckbox.checked && !naCheckbox.checked) {
+        test1Input.focus();
+      }
+    }
+
+    function selectClass(className) {
+      selectedClass = className;
+      render();
+    }
+
+    function selectSubject(subject) {
+      selectedSubject = subject;
+      render();
+    }
+
+    window.selectClass = selectClass;
+    window.selectSubject = selectSubject;
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allRecords = data;
+        render();
+      }
+    };
+
+    async function onConfigChange(config) {
+      render();
+    }
+
+    async function initApp() {
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (value) => {
+                  config.primary_color = value;
+                  window.elementSdk.setConfig({ primary_color: value });
+                }
+              },
+              {
+                get: () => config.secondary_color || defaultConfig.secondary_color,
+                set: (value) => {
+                  config.secondary_color = value;
+                  window.elementSdk.setConfig({ secondary_color: value });
+                }
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (value) => {
+                  config.accent_color = value;
+                  window.elementSdk.setConfig({ accent_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['app_title', config.app_title || defaultConfig.app_title],
+            ['school_name', config.school_name || defaultConfig.school_name],
+            ['instruction_text', config.instruction_text || defaultConfig.instruction_text]
+          ])
+        });
+      }
+
+      if (window.dataSdk) {
+        const dataResult = await window.dataSdk.init(dataHandler);
+        
+        if (!dataResult.isOk) {
+          showToast('Failed to initialize data storage', 'error');
+        }
+      }
+      
+      render();
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e560f8db6afe3d1',t:'MTc3NTAzMDQzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
